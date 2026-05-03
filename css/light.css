@@ -1,0 +1,61 @@
+/* START: GLOBAL THEME TOKENS (ALL PAGES) */
+
+:root {
+    --blue: #492c71;
+    --red: #f12d2d;
+    --dark-red: #bb2020;
+    --lighter-grey: #ddd;
+    --light-grey: #aaa;
+    --grey: #666;
+}
+
+/* END: GLOBAL THEME TOKENS (ALL PAGES) */
+
+/* START: GLOBAL LIGHT THEME OVERRIDES (ALL PAGES) */
+
+body {
+    background-color: white;
+    color: black;
+}
+
+.button {
+    color: black;
+}
+
+.page-title a {
+    color: black;
+}
+
+.page-header {
+    border-bottom: 1px dotted black;
+}
+
+.page-footer {
+    border-top: 1px dotted black;
+}
+
+/* END: GLOBAL LIGHT THEME OVERRIDES (ALL PAGES) */
+
+/* START: PAGE-SPECIFIC LIGHT OVERRIDES (accommodation.php, login/register and form pages) */
+
+.column {
+  background-color:#aaaaaab9;
+}
+
+.auth-submit {
+    border: 2px solid #492c71;
+}
+
+.button {
+    color: #492c71;
+}
+
+.auth-submit-staff{
+    border: 2px solid #492c71;  
+}
+
+.button-staff {
+    color: #492c71;
+}
+
+/* END: PAGE-SPECIFIC LIGHT OVERRIDES (accommodation.php, login/register and form pages) */

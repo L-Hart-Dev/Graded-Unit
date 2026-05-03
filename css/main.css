@@ -1,0 +1,966 @@
+/* START: GLOBAL SHARED STYLES (ALL PAGES) */
+
+/* @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap'); */
+/* @import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+body,
+input,
+textarea,
+select {
+    font-size: 15px;
+    font-family: 'Roboto', 'Alegreya Sans', 'Open Sans', sans-serif;
+}
+
+input,
+textarea,
+select,
+.button {
+    border: 1px solid var(--grey);
+    border-radius: 3px;
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem;
+    width: 100%;
+}
+
+input:not(.button):focus,
+textarea:focus {
+    border: 1px solid var(--blue);
+}
+
+textarea {
+    min-height: 6.5rem;
+}
+
+main {
+    flex: 1;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.slider {
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+}
+
+.font-size-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.hide-on-desktop {
+    display: none;
+}
+
+.page-wrapper {
+    /*
+        The following 4 rules plus the main rule above
+        keep the footer stuck to the bottom of the screen.
+    */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    max-width: 80%;
+    margin: auto;
+    padding: 0 1rem;
+}
+
+.page-header {
+    padding: 1rem 0;
+}
+
+.header-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.menu-toggle {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-size: 4rem;
+    margin: 0;
+    padding: 0;
+    width: auto;
+}
+
+.header-logo {
+    flex-shrink: 0;
+    width: 3rem;
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.page-header nav {
+    margin-left: auto;
+}
+
+.page-title a {
+    text-decoration: none;
+}
+
+.page-title:hover a {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-links a {
+    display: block;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--blue);
+    border-radius: 999px;
+}
+
+.page-footer {
+    padding: 0.5rem 0;
+    text-align: center;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: 16.5rem;
+    height: 100vh;
+    padding: 5rem 1.5rem 1.5rem;
+    background-color: rgba(8, 15, 28, 0.96);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.25);
+    overflow-y: auto;
+    pointer-events: none;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.overlay-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.overlay a {
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #f1f5f9;
+    display: block;
+    transition: 0.3s;
+    border-radius: 0.75rem;
+}
+
+.overlay a:hover,
+.overlay a:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    text-decoration: none;
+}
+
+.overlay .closebtn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2.5rem;
+    color: #f8fafc;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    width: auto;
+}
+
+.overlay.is-open {
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.button {
+    background-color: var(--lighter-grey);
+    cursor: pointer;
+    width: 50rem;
+}
+
+.button:hover {
+    background-color: var(--light-grey);
+}
+
+.button:active {
+    background-color: var(--grey);
+    color: white;
+}
+
+.danger {
+    background-color: var(--red);
+    color: white;
+}
+
+.danger:hover {
+    background-color: var(--dark-red);
+}
+
+.danger:active {
+    background-color: black;
+}
+
+.error {
+    color: var(--red);
+}
+
+/* END: GLOBAL SHARED STYLES (ALL PAGES) */
+
+/* START: HOME PAGE (index.php) */
+
+.slideshow-container {
+    max-width: 100%;
+    position: relative;
+    margin: auto;
+}
+
+/* Give each slide a consistent size */
+.mySlides {
+    width: 100%;
+    height: 500px;
+    /* Fixed height – adjust as needed */
+    position: relative;
+    overflow: hidden;
+    /* Ensures no overflow from images */
+    border-radius: 12px;
+    /* Rounded corners for the whole slide */
+}
+
+/* Style the images to fill the slide while preserving aspect ratio */
+.slideshow-images {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* This is the key property */
+    display: block;
+}
+
+/* Caption text – position relative to the slide */
+.text {
+    color: #f2f2f2;
+    font-size: 15px;
+    padding: 8px 12px;
+    position: absolute;
+    bottom: 8px;
+    width: 100%;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    /* optional, improves readability */
+}
+
+/* Number text */
+.numbertext {
+    color: #f2f2f2;
+    font-size: 12px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* The dots/bullets/indicators */
+.dot {
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.active {
+    background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {
+        opacity: .4
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+/* END: HOME PAGE (index.php) */
+
+/* START: FORUM AND POST PAGES (forum.php, post.php, create-post.php, reply-post.php, edit-post.php, delete-post.php) */
+
+.post {
+    border: 1px solid var(--light-grey, #d6dee8);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    padding: 1rem;
+}
+
+.post-title {
+    margin-bottom: 0.5rem;
+}
+
+.post-meta {
+    color: var(--grey);
+    margin: 0 0 0.5rem;
+}
+
+.post-controls {
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin-top: 0;
+}
+
+.post-body {
+    font-size: 1.1em;
+    line-height: 1.75;
+    margin-top: 2rem;
+}
+
+.post-reply-link {
+    margin: 1rem 0 0;
+}
+
+.reply-context {
+    margin-bottom: 1rem;
+}
+
+.comments-section {
+    margin: 2rem 0;
+}
+
+.comment {
+    border: 1px solid var(--light-grey, #d6dee8);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    padding: 1rem;
+}
+
+.comment-nested {
+    margin-left: min(3rem, calc(var(--comment-depth) * 1.25rem));
+    margin-top: 1rem;
+}
+
+.comment-meta {
+    color: var(--grey);
+    margin-top: 0;
+}
+
+.comment-body {
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.comment-actions {
+    margin: 0.75rem 0 0;
+}
+
+.reply-parent-preview {
+    background-color: rgba(246, 249, 252, 0.98);
+}
+
+/* END: FORUM AND POST PAGES (forum.php, post.php, create-post.php, reply-post.php, edit-post.php, delete-post.php) */
+
+/* START: FORM PAGES (login.php, register.php, absence.php, create-post.php, reply-post.php, edit-post.php) */
+
+.form {
+    margin-bottom: 1.75rem;
+    width: 100%;
+    max-width: 64rem;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+}
+
+.auth-form {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(246, 249, 252, 0.98));
+    border: 1px solid var(--light-grey, #d6dee8);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    margin: 1rem auto 2rem;
+    max-width: 64rem;
+    padding: 1.5rem;
+    align-items: center;
+}
+
+.auth-form label {
+    color: var(--blue, #1d4ed8);
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.auth-form input:not(.button),
+.auth-form textarea {
+    background-color: white;
+    border: 1px solid var(--grey, #9aa5b1);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    margin-bottom: 1rem;
+    padding: 0.8rem 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.auth-form input:not(.button):hover,
+.auth-form textarea:hover {
+    border-color: var(--blue, #1d4ed8);
+}
+
+.auth-form input:not(.button):focus,
+.auth-form textarea:focus {
+    border-color: var(--blue, #1d4ed8);
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.auth-form p {
+    color: var(--grey, #52606d);
+    margin: 0.25rem 0 1rem;
+}
+
+.auth-submit {
+    border: 2px solid #14532d;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.18);
+    font-weight: 700;
+    margin: 0.5rem auto;
+    padding: 0.85rem 1rem;
+    width: 20rem;
+}
+
+.dialogue {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 30%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dialogue-button {
+    flex: 1;
+    text-align: center;
+}
+
+.dialogue-button:hover {
+    text-decoration: none;
+}
+
+/* END: FORM PAGES (login.php, register.php, absence.php, create-post.php, reply-post.php, edit-post.php) */
+
+/* START: ACCOMMODATION PAGE (accommodation.php) */
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background-color: #aaaaaa54;
+}
+
+.column .nav-link {
+    margin-top: auto;
+}
+
+.accommodation-card {
+    gap: 0.75rem;
+}
+
+.accommodation-card .accommodation-title,
+.accommodation-card h3,
+.accommodation-card p {
+    margin: 0;
+}
+
+.accommodation-card .accommodation-title {
+    min-height: 3.5rem;
+}
+
+.accommodation-image {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    align-self: center;
+    border-radius: 8px;
+}
+
+/* END: ACCOMMODATION PAGE (accommodation.php) */
+
+/* START: LOCAL EVENTS PAGE (local-events.php) */
+
+.row-local {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 16px;
+    background-color: #aaaaaa54;
+    border-radius: 12px;
+}
+
+.event-image,
+.event-images {
+    width: 100%;
+    height: 100%;
+    /* object-fit: cover; */
+    border-radius: 8px;
+    align-self: stretch;
+}
+
+.text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+}
+
+.text-container h2,
+.text-container h3,
+.text-container h4 {
+    margin: 0;
+}
+
+.row-local .auth-submit {
+    width: auto;
+    min-width: 15rem;
+    margin: auto 0 0;
+    align-self: flex-end;
+}
+
+.accordion {
+    background-color: #eee;
+    color: #444;
+    cursor: pointer;
+    padding: 18px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    transition: 0.4s;
+}
+
+.active,
+.accordion:hover {
+    background-color: #ccc;
+}
+
+.panel {
+    padding: 0 18px;
+    background-color: #f1f1f1;
+    display: none;
+    overflow: hidden;
+}
+
+/* END: LOCAL EVENTS PAGE (local-events.php) */
+
+/* START: COLLEGE EVENTS PAGE (college-events.php) */
+
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+
+tr:nth-child(odd) {
+  background-color: #ececec;
+}
+
+/* END: COLLEGE EVENTS PAGE (college-events.php) */
+
+/* START: STAFF PAGE (staff.php) */
+
+.row-staff {
+    display: grid;
+    grid-template-columns: repeat(3, 4fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.columns-staff {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 16px;
+    background-color: #aaaaaa54;
+    border-radius: 12px;
+}
+
+.text-container-staff {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+}
+
+.button-staff {
+    color: #00abca;
+    background-color: var(--lighter-grey);
+    cursor: pointer;
+}
+
+.auth-submit-staff {
+    border: 2px solid #00abca;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.18);
+    font-weight: 700;
+    margin: 0.5rem auto;
+    padding: 0.85rem 1rem;
+    width: 15rem;
+}
+
+/* END: STAFF PAGE (staff.php) */
+
+
+/* START: TRANSPORT PAGE (transport.php) */
+
+.bus-map {
+    width: 100%;
+    height: 40rem;
+    border: 1px solid var(--light-grey, #d6dee8);
+    border-radius: 12px;
+    margin-top: 1rem;
+}
+
+/* END: TRANSPORT PAGE (transport.php) */
+
+
+
+/* START: SHARED MODALS AND GALLERY (staff.php, accommodation.php, local-events.php) */
+
+.modal-trigger {
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-trigger:hover,
+.modal-trigger:focus {
+    opacity: 0.7;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1200;
+    padding-top: 100px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    max-height: 80vh;
+    padding: 24px;
+    background-color: #ffffff;
+    color: #111111;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+#caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 10px 0;
+    height: 150px;
+}
+
+.modal-content,
+#caption {
+    animation-name: zoom;
+    animation-duration: 0.6s;
+}
+
+.modals {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    padding-top: 100px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modals-content {
+    background: #222;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.closes {
+    color: #aaaaaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.closes:hover,
+.closes:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@keyframes zoom {
+    from {
+        transform: scale(0)
+    }
+
+    to {
+        transform: scale(1)
+    }
+}
+
+/* END: SHARED MODALS AND GALLERY (staff.php, accommodation.php, local-events.php) */
+
+/* START: RESPONSIVE STYLES (ALL PAGES) */
+
+@media only screen and (max-width: 700px) {
+    .modal-content {
+        width: 90%;
+    }
+
+    .slider {
+        width: 80%;
+    }
+
+    body,
+    input,
+    textarea,
+    select {
+        font-size: 18px;
+    }
+
+
+    .hide-on-mobile {
+        display: none;
+    }
+
+    .hide-on-desktop {
+        display: block;
+    }
+
+    .font-size-controls.hide-on-desktop {
+        display: flex;
+    }
+
+    .row-staff {
+        display: grid;
+        grid-template-columns: repeat(1, 4fr);
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    .row {
+        display: grid;
+        grid-template-columns: repeat(1, 4fr);
+    }
+
+    .row-local {
+        display: grid;
+        grid-template-columns: repeat(1, 4fr);
+    }
+
+    .button-staff {
+        color: #00abca;
+        background-color: var(--lighter-grey);
+        cursor: pointer;
+        width: 100%;
+    }
+
+    .auth-submit {
+        width: 10rem;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    .event-image,
+    .event-images {
+        width: 100%;
+        max-width: none;
+        height: auto;
+    }
+
+    .row-local .auth-submit {
+        width: auto;
+        min-width: 15rem;
+        margin: auto 0 0;
+        align-self: center;
+    }
+
+    .header-logo {
+        order: -1;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .bus-map {
+        width: 100%;
+        height: 40rem;
+        border: 1px solid var(--light-grey, #d6dee8);
+        border-radius: 12px;
+        margin-top: 1rem;
+    }
+
+    .text {
+        font-size: 11px
+    }
+
+}
+
+@media screen and (max-height: 450px) {
+    .overlay a {
+        font-size: 1rem
+    }
+
+    .overlay .closebtn {
+        font-size: 2rem;
+        top: 0.75rem;
+        right: 0.75rem;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .header-bar {
+        flex-wrap: wrap;
+    }
+
+    .page-header nav {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+/* END: RESPONSIVE STYLES (ALL PAGES) */
