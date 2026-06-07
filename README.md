@@ -1,0 +1,1 @@
+This is the website I made for college for my Graded Unit, it was designed to act as a new student portal based off student feedback about a lack of interest in the current service, it requires XAMPP to run and implememnting the SQL into PHPMyAdmin
